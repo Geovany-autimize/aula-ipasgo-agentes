@@ -292,10 +292,10 @@ No fim, liste as notas criadas e atualizadas e os links de cada uma.</pre></div>
 <div class="toast" id="toast">Prompt copiado ✓</div>
 <script>
 (function(){
-  var KEY=[redacted];
+  var STORE='roteiro-ipasgo-agentes-v4';
   var steps=[].slice.call(document.querySelectorAll('.step'));
-  var state={};try{state=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
-  function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+  var state={};try{state=JSON.parse(localStorage.getItem(STORE))||{}}catch(e){}
+  function save(){try{localStorage.setItem(STORE,JSON.stringify(state))}catch(e){}}
   function toast(t){var el=document.getElementById('toast');el.textContent=t;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove('show')},1600)}
   function render(){
     var n=0;steps.forEach(function(s){var d=!!state[s.dataset.id];s.classList.toggle('done',d);if(d)n++});
