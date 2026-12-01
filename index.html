@@ -109,7 +109,7 @@ footer a{color:var(--blue);text-decoration:none;font-weight:600}
 <section class="step" data-id="5">
   <div class="head"><div class="num"><span>05</span></div><div class="ht"><small>Prática 1 · Plataforma</small><h2>Crie o painel do plano de saúde</h2></div><div class="time">45 min</div><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></div>
   <div class="donebar">✓ Etapa concluída</div>
-  <div class="body"><ol><li>Em supabase.com, crie a conta e um projeto (região São Paulo, guarde a senha do banco).</li><li>Em Documentos, crie a pasta <b>meu-agente</b>. No app do Claude, crie um projeto apontando para ela.</li><li>Em Conectores, ligue o Supabase e autorize o seu projeto.</li><li>Cole o prompt abaixo e acompanhe os commits por etapa.</li><li>Abra o endereço local e entre com demo@painel.com / Painel@2026.</li><li>Na aba <b>Documentação da API</b>, revele e copie a sua chave: ela vai para o cofre do agente.</li></ol><div class="tip warn"><b>Segurança:</b> só ferramentas institucionais (Claude e Gemini), dados 100% fictícios, repositório sempre privado e chave nunca no GitHub. O mesmo Supabase serve ao painel e ao agente, inclusive o Vault.</div><div class="prompt"><div class="pt"><span>Prompt da plataforma · app do Claude</span><button class="copy">Copiar</button></div><pre>Você vai criar, na subpasta painel/ desta pasta, um painel web SIMULADO de gestão de plano de saúde para uma aula. Dados 100% fictícios. Interface em português do Brasil, sem travessão.
+  <div class="body"><ol><li>Em supabase.com, crie a conta e um projeto (região São Paulo, guarde a senha do banco).</li><li>Em Documentos, crie a pasta do projeto <b>meu-projeto</b>. No app do Claude, crie um projeto apontando para ela. O painel vai para <b>meu-projeto/painel</b> e o agente, na próxima etapa, para <b>meu-projeto/agente</b>.</li><li>Em Conectores, ligue o Supabase e autorize o seu projeto.</li><li>Cole o prompt abaixo e acompanhe os commits por etapa.</li><li>Abra o endereço local e entre com demo@painel.com / Painel@2026.</li><li>Na aba <b>Documentação da API</b>, revele e copie a sua chave: ela vai para o cofre do agente.</li></ol><div class="tip warn"><b>Segurança:</b> só ferramentas institucionais (Claude e Gemini), dados 100% fictícios, repositório sempre privado e chave nunca no GitHub. O mesmo Supabase serve ao painel e ao agente, inclusive o Vault.</div><div class="prompt"><div class="pt"><span>Prompt da plataforma · app do Claude</span><button class="copy">Copiar</button></div><pre>Você vai criar, na subpasta painel/ desta pasta, um painel web SIMULADO de gestão de plano de saúde para uma aula. Dados 100% fictícios. Interface em português do Brasil, sem travessão.
 
 1. CONEXÃO PRIMEIRO
 • Use o conector do Supabase e o projeto [nome do seu projeto]. Ele é o banco do painel e do projeto inteiro: login, API, tabelas do agente e o Vault com as chaves cifradas.
@@ -145,20 +145,26 @@ footer a{color:var(--blue);text-decoration:none;font-weight:600}
 <section class="step" data-id="6">
   <div class="head"><div class="num"><span>06</span></div><div class="ht"><small>Fundação do agente</small><h2>As cinco pastas do agente</h2></div><div class="time">10 min</div><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></div>
   <div class="donebar">✓ Etapa concluída</div>
-  <div class="body"><ul><li><b>agent:</b> identidade e regras do agente. Preenchida agora, na etapa de Identidade.</li><li><b>user:</b> quem é o usuário, empresa, rotina e preferências. Preenchida agora, na Identidade.</li><li><b>memory:</b> memória e segundo cérebro, aberta no Obsidian. Vazia por enquanto, enche com o uso.</li><li><b>knowledge:</b> base de conhecimento, documentos e integrações. Vazia por enquanto.</li><li><b>sessions:</b> histórico das conversas. Vazia por enquanto.</li></ul><div class="tip">Nesta etapa só criamos as pastas. Se o Claude oferecer preencher agent ou user, responda: "agora não, só a estrutura".</div><div class="prompt"><div class="pt"><span>Prompt de fundação · app do Claude</span><button class="copy">Copiar</button></div><pre>Você é o meu agente de IA e esta pasta é a sua casa. Agora crie SÓ a estrutura, sem preencher nada.
+  <div class="body"><ul><li><b>agent:</b> identidade e regras do agente. Preenchida agora, na etapa de Identidade.</li><li><b>user:</b> quem é o usuário, empresa, rotina e preferências. Preenchida agora, na Identidade.</li><li><b>memory:</b> memória e segundo cérebro, aberta no Obsidian. Vazia por enquanto, enche com o uso.</li><li><b>knowledge:</b> base de conhecimento, documentos e integrações. Vazia por enquanto.</li><li><b>sessions:</b> histórico das conversas. Vazia por enquanto.</li></ul><div class="tip"><b>Estrutura do projeto:</b> meu-projeto/ tem duas partes. <b>painel/</b> é a plataforma e <b>agente/</b> é a pasta principal do agente, com as cinco pastas dentro. Nesta etapa só criamos as pastas. Se o Claude oferecer preencher agent ou user, responda: "agora não, só a estrutura".</div><div class="prompt"><div class="pt"><span>Prompt de fundação · app do Claude</span><button class="copy">Copiar</button></div><pre>Você é o meu agente de IA. Esta pasta (meu-projeto) é o projeto inteiro e tem duas partes:
+painel/   a plataforma do painel, que já criamos (não mexa nela)
+agente/   a sua casa: a pasta principal do agente
 
-Crie as pastas, cada uma com um README.md curto explicando a função dela:
-agent/      quem você é: identidade, tom de voz e regras de trabalho
-user/       quem eu sou: meu perfil, empresa e rotina
-memory/     o que você lembra: o segundo cérebro (vamos abrir no Obsidian)
-knowledge/  material de estudo: documentos, manuais e integrações
-sessions/   o resumo de cada conversa
+Agora crie SÓ a pasta agente/ e a estrutura dentro dela, sem preencher nada.
+
+Dentro de agente/, crie as pastas, cada uma com um README.md curto explicando a função dela:
+agente/agent/      quem você é: identidade, tom de voz e regras de trabalho
+agente/user/       quem eu sou: meu perfil, empresa e rotina
+agente/memory/     o que você lembra: o segundo cérebro (vamos abrir no Obsidian)
+agente/knowledge/  material de estudo: documentos, manuais e integrações
+agente/sessions/   o resumo de cada conversa
 
 Regras desta etapa:
+• Tudo do agente fica dentro de agente/. Não crie nada solto na raiz de meu-projeto nem dentro de painel/.
+• De agora em diante, quando eu citar agent/, user/, memory/, knowledge/ ou sessions/, é sempre dentro de agente/.
 • Não crie identity.md, profile.md nem qualquer outro arquivo de conteúdo.
 • Não invente dados sobre mim nem sobre você. agent/ e user/ serão preenchidas na próxima etapa, comigo, por entrevista.
 • memory/, knowledge/ e sessions/ ficam vazias por enquanto; elas se enchem com o uso.
-No fim, mostre a árvore de pastas e pare.</pre></div><div class="actions"><button class="btn primary" data-done>Concluí, próxima →</button></div></div>
+No fim, mostre a árvore do projeto (painel/ e agente/ com as cinco pastas) e pare.</pre></div><div class="actions"><button class="btn primary" data-done>Concluí, próxima →</button></div></div>
 </section>
 <section class="step" data-id="7">
   <div class="head"><div class="num"><span>07</span></div><div class="ht"><small>Prática 3 · Identidade</small><h2>Identidade por entrevista</h2></div><div class="time">20 min</div><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></div>
@@ -178,7 +184,7 @@ Mostre os três arquivos, pergunte se quero ajustar algo e, a partir de agora, l
 <section class="step" data-id="8">
   <div class="head"><div class="num"><span>08</span></div><div class="ht"><small>Prática 4 · Obsidian</small><h2>Segundo cérebro no Obsidian</h2></div><div class="time">20 min</div><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></div>
   <div class="donebar">✓ Etapa concluída</div>
-  <div class="body"><ol><li>Cole o prompt abaixo no Claude e confira a árvore de memory/.</li><li>Instale o Obsidian (obsidian.md) e abra o app.</li><li>Clique em <b>Abrir pasta como cofre</b> e escolha a pasta raiz <b>Documentos/meu-agente</b>, não só memory.</li><li>Na barra lateral, abra memory/hubs/indice e clique nos links para os README.</li><li>Corrija no Obsidian um texto qualquer: o agente passa a ler a versão corrigida.</li></ol><div class="tip">Por que a pasta raiz: assim você navega por agent, user, memory, knowledge e sessions e liga tudo com [[wikilinks]] num grafo só.</div><div class="prompt"><div class="pt"><span>Prompt do segundo cérebro · app do Claude</span><button class="copy">Copiar</button></div><pre>Monte o segundo cérebro dentro de memory/, na estrutura mínima de memória do Atlas. Não preencha agent/ nem user/ e não invente dados sobre mim.
+  <div class="body"><ol><li>Cole o prompt abaixo no Claude e confira a árvore de memory/.</li><li>Instale o Obsidian (obsidian.md) e abra o app.</li><li>Clique em <b>Abrir pasta como cofre</b> e escolha a pasta <b>Documentos/meu-projeto/agente</b>: nem o projeto inteiro, nem só memory.</li><li>Na barra lateral, abra memory/hubs/indice e clique nos links para os README.</li><li>Corrija no Obsidian um texto qualquer: o agente passa a ler a versão corrigida.</li></ol><div class="tip">Por que a pasta agente: assim você navega por agent, user, memory, knowledge e sessions e liga tudo com [[wikilinks]] num grafo só. O painel fica de fora porque é código, não nota.</div><div class="prompt"><div class="pt"><span>Prompt do segundo cérebro · app do Claude</span><button class="copy">Copiar</button></div><pre>Monte o segundo cérebro dentro de agente/memory/, na estrutura mínima de memória do Atlas. Não preencha agent/ nem user/ e não invente dados sobre mim.
 
 Crie:
 memory/MEMORY.md     resumo destilado do que mais importa, lido em toda conversa
@@ -224,7 +230,7 @@ No fim, liste cada nota e os links que ela tem.</pre></div><div class="actions">
 <section class="step" data-id="14">
   <div class="head"><div class="num"><span>14</span></div><div class="ht"><small>Prática 10 · Skill</small><h2>Skill com Python e relatório</h2></div><div class="time">20 min</div><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></div>
   <div class="donebar">✓ Etapa concluída</div>
-  <div class="body"><ol><li>Cole o prompt abaixo.</li><li>Abra a planilha e confira os números com o painel.</li><li>Numa conversa nova, peça só: "roda a skill relatorio-semanal".</li><li>Compare as duas execuções em agent_tasks.</li></ol><div class="prompt"><div class="pt"><span>Prompt da skill · app do Claude</span><button class="copy">Copiar</button></div><pre>Crie a skill relatorio-semanal em memory/procedural. Passos: 1) ler agent_tasks e as tabelas do painel no Supabase; 2) buscar os inadimplentes na API do painel usando a chave api_painel do Vault; 3) cruzar tudo com Python; 4) gerar uma planilha .xlsx e um resumo de 5 linhas; 5) registrar a execução em agent_tasks. Depois rode a skill agora.</pre></div></div>
+  <div class="body"><ol><li>Cole o prompt abaixo.</li><li>Abra a planilha e confira os números com o painel.</li><li>Numa conversa nova, peça só: "roda a skill relatorio-semanal".</li><li>Compare as duas execuções em agent_tasks.</li></ol><div class="prompt"><div class="pt"><span>Prompt da skill · app do Claude</span><button class="copy">Copiar</button></div><pre>Crie a skill relatorio-semanal em memory/procedural. Passos: 1) ler agent_tasks e as tabelas do painel no Supabase; 2) buscar os inadimplentes na API do painel usando a chave api_painel do Vault; 3) cruzar tudo com Python; 4) gerar uma planilha .xlsx e um resumo de 5 linhas; 5) registrar a execução em agent_tasks. Depois rode a skill agora.</pre></div><div class="actions"><button class="btn primary" data-done>Concluí, finalizar ✓</button></div></div>
 </section>
 <div class="final"><h3>Seu agente no ar, operando um sistema real.</h3><p>Na quinta, ele ganha rotina, servidor e WhatsApp e passa a trabalhar sozinho.</p></div>
 </main>
