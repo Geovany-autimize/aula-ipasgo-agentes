@@ -79,10 +79,10 @@ footer a{color:var(--blue);text-decoration:none;font-weight:600}
   <p class="kicker">Roteiro interativo · Módulo 1</p>
   <h1>Criação de agentes <em>de IA</em></h1>
   <p class="lead">Primeiro a teoria com o Atlas de verdade. Depois, mão na massa: você cria o painel que o agente vai operar e constrói o agente em cima dele. Copie cada prompt na ordem; o progresso fica salvo neste aparelho.</p>
-  <div class="meta"><span>01.12.2026</span><span>14 etapas</span><span>App do Claude · Supabase · Obsidian</span></div>
+  <div class="meta"><span>01.12.2026</span><span>15 etapas</span><span>App do Claude · Supabase · Obsidian · Gemini</span></div>
 </div></header>
 <div class="progress"><div class="pbox">
-  <div class="ptxt" id="ptxt">0 de 14 etapas</div><div class="pbar"><i id="pfill"></i></div>
+  <div class="ptxt" id="ptxt">0 de 15 etapas</div><div class="pbar"><i id="pfill"></i></div>
   <button class="reset" id="reset" title="Recomeçar do zero">Recomeçar</button>
 </div></div>
 <main id="steps">
@@ -109,7 +109,7 @@ footer a{color:var(--blue);text-decoration:none;font-weight:600}
 <section class="step" data-id="5">
   <div class="head"><div class="num"><span>05</span></div><div class="ht"><small>Prática 1 · Plataforma</small><h2>Crie o painel do plano de saúde</h2></div><div class="time">45 min</div><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></div>
   <div class="donebar">✓ Etapa concluída</div>
-  <div class="body"><ol><li>Em supabase.com, crie a conta e um projeto (região São Paulo, guarde a senha do banco).</li><li>Em Documentos, crie a pasta do projeto <b>meu-projeto</b>. No app do Claude, crie um projeto apontando para ela. O painel vai para <b>meu-projeto/painel</b> e o agente, na próxima etapa, para <b>meu-projeto/agente</b>.</li><li>Em Conectores, ligue o Supabase e autorize o seu projeto.</li><li>Cole o prompt abaixo e acompanhe os commits por etapa.</li><li>Abra o endereço local e entre com demo@painel.com / Painel@2026.</li><li>Na aba <b>Documentação da API</b>, revele e copie a sua chave: ela vai para o cofre do agente.</li></ol><div class="tip warn"><b>Segurança:</b> só ferramentas institucionais (Claude e Gemini), dados 100% fictícios, repositório sempre privado e chave nunca no GitHub. O mesmo Supabase serve ao painel e ao agente, inclusive o Vault.</div><div class="prompt"><div class="pt"><span>Prompt da plataforma · app do Claude</span><button class="copy">Copiar</button></div><pre>Você vai criar, na subpasta painel/ desta pasta, um painel web SIMULADO de gestão de plano de saúde para uma aula. Dados 100% fictícios. Interface em português do Brasil, sem travessão.
+  <div class="body"><ol><li>Em supabase.com, crie a conta e um projeto (região São Paulo, guarde a senha do banco).</li><li>Em Documentos, crie a pasta do projeto <b>meu-agente</b>. No app do Claude, crie um projeto apontando para ela. O painel vai para <b>meu-agente/painel</b> e o agente, na próxima etapa, para <b>meu-agente/agente</b>.</li><li>Em Conectores, ligue o Supabase e autorize o seu projeto.</li><li>Cole o prompt abaixo e acompanhe os commits por etapa.</li><li>Abra o endereço local e entre com demo@painel.com / Painel@2026.</li><li>Na aba <b>Documentação da API</b>, revele e copie a sua chave: ela vai para o cofre do agente.</li></ol><div class="tip warn"><b>Segurança:</b> só ferramentas institucionais (Claude e Gemini), dados 100% fictícios, repositório sempre privado e chave nunca no GitHub. O mesmo Supabase serve ao painel e ao agente, inclusive o Vault.</div><div class="prompt"><div class="pt"><span>Prompt da plataforma · app do Claude</span><button class="copy">Copiar</button></div><pre>Você vai criar, na subpasta painel/ desta pasta, um painel web SIMULADO de gestão de plano de saúde para uma aula. Dados 100% fictícios. Interface em português do Brasil, sem travessão.
 
 1. CONEXÃO PRIMEIRO
 • Use o conector do Supabase e o projeto [nome do seu projeto]. Ele é o banco do painel e do projeto inteiro: login, API, tabelas do agente e o Vault com as chaves cifradas.
@@ -143,15 +143,12 @@ footer a{color:var(--blue);text-decoration:none;font-weight:600}
 • Checklist final: login com o demo, dashboard com números, inadimplentes listados, contato registrado, chave copiada na aba Documentação e GET /inadimplentes respondendo com ela.</pre></div><div class="actions"><button class="btn primary" data-done>Concluí, próxima →</button></div></div>
 </section>
 <section class="step" data-id="6">
-  <div class="head"><div class="num"><span>06</span></div><div class="ht"><small>Fundação do agente</small><h2>As cinco pastas do agente</h2></div><div class="time">10 min</div><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></div>
+  <div class="head"><div class="num"><span>06</span></div><div class="ht"><small>Prática 2 · Fundação</small><h2>As cinco pastas do agente</h2></div><div class="time">10 min</div><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></div>
   <div class="donebar">✓ Etapa concluída</div>
-  <div class="body"><ul><li><b>agent:</b> identidade e regras do agente. Preenchida agora, na etapa de Identidade.</li><li><b>user:</b> quem é o usuário, empresa, rotina e preferências. Preenchida agora, na Identidade.</li><li><b>memory:</b> memória e segundo cérebro, aberta no Obsidian. Vazia por enquanto, enche com o uso.</li><li><b>knowledge:</b> base de conhecimento, documentos e integrações. Vazia por enquanto.</li><li><b>sessions:</b> histórico das conversas. Vazia por enquanto.</li></ul><div class="tip"><b>Estrutura do projeto:</b> meu-projeto/ tem duas partes. <b>painel/</b> é a plataforma e <b>agente/</b> é a pasta principal do agente, com as cinco pastas dentro. Nesta etapa só criamos as pastas. Se o Claude oferecer preencher agent ou user, responda: "agora não, só a estrutura".</div><div class="prompt"><div class="pt"><span>Prompt de fundação · app do Claude</span><button class="copy">Copiar</button></div><pre>Você é o meu agente de IA. Esta pasta (meu-projeto) é o projeto inteiro e tem duas partes:
-painel/   a plataforma do painel, que já criamos (não mexa nela)
-agente/   a sua casa: a pasta principal do agente
+  <div class="body"><ul><li><b>agent:</b> identidade e regras do agente. Preenchida agora, na etapa de Identidade.</li><li><b>user:</b> quem é o usuário, empresa, rotina e preferências. Preenchida agora, na Identidade.</li><li><b>memory:</b> memória e segundo cérebro, aberta no Obsidian. Vazia por enquanto, enche com o uso.</li><li><b>knowledge:</b> base de conhecimento, documentos e integrações. Vazia por enquanto.</li><li><b>sessions:</b> histórico das conversas. Vazia por enquanto.</li></ul><div class="tip"><b>Estrutura do projeto:</b> meu-agente/ tem duas partes. <b>painel/</b> é a plataforma e <b>agente/</b> é a pasta principal do agente, com as cinco pastas dentro. Nesta etapa só criamos as pastas. Se o Claude oferecer preencher agent ou user, responda: "agora não, só a estrutura".</div><div class="prompt"><div class="pt"><span>Prompt de fundação · app do Claude</span><button class="copy">Copiar</button></div><pre>Você é o meu agente de IA. Esta pasta meu-agente é o projeto inteiro: nela já está painel/, a plataforma que você vai operar. Agora crie SÓ a sua estrutura, sem preencher nada.
 
-Agora crie SÓ a pasta agente/ e a estrutura dentro dela, sem preencher nada.
-
-Dentro de agente/, crie as pastas, cada uma com um README.md curto explicando a função dela:
+1. Na raiz do projeto, crie a pasta agente/. Ela é a sua pasta principal: tudo o que é seu fica dentro dela. Não mexa em painel/.
+2. Dentro de agente/, crie estas cinco pastas, cada uma com um README.md curto explicando a função dela:
 agente/agent/      quem você é: identidade, tom de voz e regras de trabalho
 agente/user/       quem eu sou: meu perfil, empresa e rotina
 agente/memory/     o que você lembra: o segundo cérebro (vamos abrir no Obsidian)
@@ -159,12 +156,11 @@ agente/knowledge/  material de estudo: documentos, manuais e integrações
 agente/sessions/   o resumo de cada conversa
 
 Regras desta etapa:
-• Tudo do agente fica dentro de agente/. Não crie nada solto na raiz de meu-projeto nem dentro de painel/.
-• De agora em diante, quando eu citar agent/, user/, memory/, knowledge/ ou sessions/, é sempre dentro de agente/.
 • Não crie identity.md, profile.md nem qualquer outro arquivo de conteúdo.
 • Não invente dados sobre mim nem sobre você. agent/ e user/ serão preenchidas na próxima etapa, comigo, por entrevista.
 • memory/, knowledge/ e sessions/ ficam vazias por enquanto; elas se enchem com o uso.
-No fim, mostre a árvore do projeto (painel/ e agente/ com as cinco pastas) e pare.</pre></div><div class="actions"><button class="btn primary" data-done>Concluí, próxima →</button></div></div>
+• Nada do agente vai para a raiz nem para painel/: as cinco pastas só existem dentro de agente/.
+No fim, mostre a árvore do projeto (painel/ e agente/ lado a lado na raiz) e pare.</pre></div><div class="actions"><button class="btn primary" data-done>Concluí, próxima →</button></div></div>
 </section>
 <section class="step" data-id="7">
   <div class="head"><div class="num"><span>07</span></div><div class="ht"><small>Prática 3 · Identidade</small><h2>Identidade por entrevista</h2></div><div class="time">20 min</div><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></div>
@@ -184,7 +180,7 @@ Mostre os três arquivos, pergunte se quero ajustar algo e, a partir de agora, l
 <section class="step" data-id="8">
   <div class="head"><div class="num"><span>08</span></div><div class="ht"><small>Prática 4 · Obsidian</small><h2>Segundo cérebro no Obsidian</h2></div><div class="time">20 min</div><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></div>
   <div class="donebar">✓ Etapa concluída</div>
-  <div class="body"><ol><li>Cole o prompt abaixo no Claude e confira a árvore de memory/.</li><li>Instale o Obsidian (obsidian.md) e abra o app.</li><li>Clique em <b>Abrir pasta como cofre</b> e escolha a pasta <b>Documentos/meu-projeto/agente</b>: nem o projeto inteiro, nem só memory.</li><li>Na barra lateral, abra memory/hubs/indice e clique nos links para os README.</li><li>Corrija no Obsidian um texto qualquer: o agente passa a ler a versão corrigida.</li></ol><div class="tip">Por que a pasta agente: assim você navega por agent, user, memory, knowledge e sessions e liga tudo com [[wikilinks]] num grafo só. O painel fica de fora porque é código, não nota.</div><div class="prompt"><div class="pt"><span>Prompt do segundo cérebro · app do Claude</span><button class="copy">Copiar</button></div><pre>Monte o segundo cérebro dentro de agente/memory/, na estrutura mínima de memória do Atlas. Não preencha agent/ nem user/ e não invente dados sobre mim.
+  <div class="body"><ol><li>Cole o prompt abaixo no Claude e confira a árvore de memory/.</li><li>Instale o Obsidian (obsidian.md) e abra o app.</li><li>Clique em <b>Abrir pasta como cofre</b> e escolha a pasta <b>Documentos/meu-agente/agente</b>: nem o projeto inteiro, nem só memory.</li><li>Na barra lateral, abra memory/hubs/indice e clique nos links para os README.</li><li>Corrija no Obsidian um texto qualquer: o agente passa a ler a versão corrigida.</li></ol><div class="tip">Por que a pasta agente: assim você navega por agent, user, memory, knowledge e sessions e liga tudo com [[wikilinks]] num grafo só. O painel fica de fora porque é código, não nota.</div><div class="prompt"><div class="pt"><span>Prompt do segundo cérebro · app do Claude</span><button class="copy">Copiar</button></div><pre>Monte o segundo cérebro dentro de agente/memory/, na estrutura mínima de memória do Atlas. Não preencha agent/ nem user/ e não invente dados sobre mim.
 
 Crie:
 memory/MEMORY.md     resumo destilado do que mais importa, lido em toda conversa
@@ -201,34 +197,92 @@ Regra para sempre: nomes em minúsculas com hífen e toda nota cita as outras co
 No fim, mostre a árvore.</pre></div><div class="actions"><button class="btn primary" data-done>Concluí, próxima →</button></div></div>
 </section>
 <section class="step" data-id="9">
-  <div class="head"><div class="num"><span>09</span></div><div class="ht"><small>Prática 5 · Grafo</small><h2>Notas ligadas com wikilinks</h2></div><div class="time">15 min</div><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></div>
+  <div class="head"><div class="num"><span>09</span></div><div class="ht"><small>Prática 5 · Assistente no painel</small><h2>O agente conversa dentro do painel</h2></div><div class="time">40 min</div><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></div>
   <div class="donebar">✓ Etapa concluída</div>
-  <div class="body"><ol><li>Cole o prompt abaixo.</li><li>No Obsidian, abra uma nota e clique num [[link]].</li><li>Abra a visão de grafo (Ctrl/Cmd + G).</li><li>Confira tudo ligado ao hub meu-trabalho.</li></ol><div class="prompt"><div class="pt"><span>Prompt dos wikilinks · app do Claude</span><button class="copy">Copiar</button></div><pre>Crie 5 notas curtas sobre o meu trabalho, usando o que está em user/profile.md: 1 cliente e 1 pessoa em memory/entities, 1 processo em memory/procedural, 1 regra em memory/semantic e o registro de hoje em memory/episodic.
-Ligue as notas com [[wikilinks]] sempre que uma citar a outra, e crie memory/hubs/meu-trabalho.md apontando para todas.
-No fim, liste cada nota e os links que ela tem.</pre></div><div class="actions"><button class="btn primary" data-done>Concluí, próxima →</button></div></div>
+  <div class="body"><p>Até aqui o agente só falava com você dentro do app do Claude. Agora ele ganha a própria interface: a aba <b>Assistente</b> do painel vira um chat, com um servidorzinho local que lê as pastas do agente, chama o modelo e usa a API do painel. Cada conversa cai sozinha em <b>agente/sessions/</b>. Tudo no seu computador, sem VPS.</p><ol><li>Gere uma chave grátis do Gemini em <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> (Create API key). Chave da Anthropic ou da OpenAI também funciona.</li><li>Tenha à mão a chave da aba <b>Documentação da API</b> do painel.</li><li>Cole o prompt abaixo no projeto e acompanhe os commits.</li><li>Abra o painel, aba Assistente, cole a chave do modelo, confira o provedor reconhecido, escolha o modelo e salve.</li><li>Converse e teste: "quem é você?", "quais beneficiários estão inadimplentes?" e "registre um contato de cobrança para o primeiro da lista".</li><li>Confira a ação em acoes_agente e recarregue a página: o histórico continua.</li><li>No Obsidian, abra <b>sessions</b>: a conversa já está lá, uma nota por sessão.</li></ol><div class="tip warn"><b>Segurança:</b> a chave do modelo e a chave do painel ficam só no servidor local (agente/servidor/.env, fora do GitHub). Na Prática 9, no cofre, elas passam para o Vault do Supabase.</div><div class="prompt"><div class="pt"><span>Prompt do assistente no painel · app do Claude</span><button class="copy">Copiar</button></div><pre>Agora conecte você, o agente, ao painel: a aba Assistente vira o chat onde eu converso com você. Tudo local, sem VPS. Dados fictícios, interface em português do Brasil, sem travessão.
+
+1. SERVIDOR LOCAL DO AGENTE
+• Crie agente/servidor/ (Node.js + Express, porta 8787). O painel em painel/ conversa só com ele.
+• Segredos em agente/servidor/.env (no .gitignore) e um .env.example sem valores: SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, API_PAINEL_URL e API_PAINEL_KEY (a chave da aba Documentação da API). Nenhuma chave vai para o front nem para o GitHub.
+
+2. CONFIGURAÇÃO DO MODELO (tela dentro da aba Assistente)
+• Um campo só: &quot;Cole a sua chave de API&quot;. Opção sugerida: Gemini, com link para gerar grátis em aistudio.google.com/apikey.
+• O servidor reconhece o provedor pela chave, nesta ordem: sk-ant- = Anthropic (Claude); sk- = OpenAI (GPT); AIza = Google Gemini. Outro formato = erro claro.
+• Valida a chave chamando a listagem de modelos do provedor: Gemini GET generativelanguage.googleapis.com/v1beta/models?key=CHAVE; Anthropic GET api.anthropic.com/v1/models com x-api-key e anthropic-version: 2023-06-01; OpenAI GET api.openai.com/v1/models com Authorization: Bearer CHAVE.
+• Mostra o provedor detectado e um seletor só com os modelos de chat que a chave enxerga. Eu escolho e salvo.
+• A chave fica só no servidor (.env) ou no Vault do Supabase. O front recebe apenas provedor, modelo e a chave mascarada. Botões Trocar chave e Trocar modelo.
+
+3. BANCO (migration, no mesmo Supabase)
+• conversas (id, user_id, titulo, criada_em) e mensagens (id, conversa_id, papel usuario|agente|erro, conteudo, criada_em). RLS: cada usuário vê só as suas.
+• Na API do painel, acrescente POST /exames para agendar um exame.
+
+4. CÉREBRO DO AGENTE
+• A cada mensagem, o servidor monta o contexto lendo agente/agent, agente/user e agente/memory (MEMORY.md primeiro) e as últimas 20 mensagens da conversa.
+• Ferramentas no formato de function calling do provedor escolhido, sempre pela API do painel com a API_PAINEL_KEY: consultar_inadimplentes (GET /inadimplentes), buscar_beneficiario (GET /beneficiarios), registrar_cobranca (POST /contatos-cobranca) e agendar_exame (POST /exames).
+• Toda ação executada vira registro em acoes_agente (POST /acoes-agente): o que foi pedido, o que foi feito e o resultado.
+
+5. SESSIONS AUTOMÁTICAS
+• Além do banco, cada conversa vira uma nota em agente/sessions/AAAA-MM-DD-titulo-curto.md, atualizada a cada mensagem.
+• Formato: frontmatter (data, conversa_id, participantes: eu e o agente, modelo, consolidada: false), um resumo de 2 linhas no topo e depois as mensagens com horário e autor, mais as ações executadas.
+• Assim a conversa aparece no Obsidian na hora.
+
+6. BOTÃO CONSOLIDAR MEMÓRIA
+• Na aba Assistente, um botão &quot;Consolidar memória&quot; (e o comando /consolidar no chat) que chama POST /consolidar no servidor.
+• Ele lê as sessions com consolidada: false, extrai entidades, fatos, processos e decisões com o modelo configurado, cria ou atualiza notas em agente/memory (entities, semantic, procedural, episodic e hubs) com [[wikilinks]], atualiza MEMORY.md e marca cada session como consolidada: true.
+• Nunca apaga nota: só cria ou acrescenta. Mostra no fim quantas notas criou e atualizou.
+
+7. INTERFACE DO CHAT
+• Lista de conversas à esquerda, botão Nova conversa e histórico carregado do Supabase.
+• Balões separados: usuário à direita em azul, agente à esquerda em branco, horário em cada mensagem.
+• Indicador &quot;digitando...&quot; enquanto o agente responde. Enter envia, Shift+Enter quebra linha.
+• Quando o agente executar algo, um cartão no balão (ex.: &quot;Consultei 8 inadimplentes&quot;) com link para a tela do painel.
+• Erros claros no próprio chat: chave inválida, cota ou limite do provedor e servidor do agente desligado.
+
+8. ENTREGA
+• Um commit por parte: servidor, configuração, banco, ferramentas, sessions, consolidação e chat.
+• Rode o servidor e o painel e me passe os comandos e os endereços.
+• Checklist: chave colada, provedor reconhecido, modelo escolhido, &quot;quem é você?&quot; respondido com a identidade de agent/, &quot;quais beneficiários estão inadimplentes?&quot; respondido com dados do painel, ação em acoes_agente, nota nova em agente/sessions/ e histórico de volta depois de recarregar a página.</pre></div><div class="actions"><button class="btn primary" data-done>Concluí, próxima →</button></div></div>
 </section>
 <section class="step" data-id="10">
-  <div class="head"><div class="num"><span>10</span></div><div class="ht"><small>Prática 6 · Memória</small><h2>O agente que aprende</h2></div><div class="time">15 min</div><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></div>
+  <div class="head"><div class="num"><span>10</span></div><div class="ht"><small>Prática 6 · Ingestão e grafo</small><h2>Das conversas para a memória ligada</h2></div><div class="time">20 min</div><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></div>
+  <div class="donebar">✓ Etapa concluída</div>
+  <div class="body"><p>Agora a memória nasce do uso real: o Claude lê as conversas que caíram em <b>agente/sessions/</b>, extrai entidades, fatos, processos e decisões e organiza tudo em <b>agente/memory</b> com [[wikilinks]]. É o mesmo ciclo do Dream do Atlas.</p><ol><li>Confira no Obsidian a pasta <b>sessions</b>: as conversas do painel estão lá, uma nota por sessão.</li><li>No app do Claude, cole o prompt abaixo.</li><li>No Obsidian, abra memory/hubs/meu-trabalho e clique nos [[links]].</li><li>Abra a visão de grafo (Ctrl/Cmd + G): as notas estão ligadas às sessions de origem.</li><li>Opcional: converse mais no painel e clique em <b>Consolidar memória</b> na aba Assistente. O grafo cresce sozinho.</li></ol><div class="prompt"><div class="pt"><span>Prompt de ingestão e wikilinks · app do Claude</span><button class="copy">Copiar</button></div><pre>Faça a ingestão das conversas que tive com você pelo painel, como o Dream do Atlas: transforme as sessions em memória ligada.
+
+1. Leia todas as notas de agente/sessions/ com consolidada: false. Use também agente/user/profile.md como contexto.
+2. Extraia só o que apareceu de verdade nas conversas: pessoas, beneficiários, sistemas e produtos (entidades); fatos e regras que valem sempre; processos e passo a passo; decisões e pendências.
+3. Organize em agente/memory:
+• entities/: uma nota por entidade (nome em minúsculas com hífen)
+• semantic/: fatos e regras
+• procedural/: como fazer
+• episodic/AAAA-MM-DD.md: o registro do dia, com link para cada session de origem
+• hubs/meu-trabalho.md: índice ligando tudo, também ligado a [[indice]]
+4. Se a nota já existe, acrescente; nunca apague nem invente. Cada nota cita a session de origem.
+5. Ligue as notas com [[wikilinks]] sempre que uma citar a outra e atualize memory/MEMORY.md com o que mais importa.
+6. Marque cada session lida como consolidada: true.
+No fim, liste as notas criadas e atualizadas e os links de cada uma.</pre></div><div class="actions"><button class="btn primary" data-done>Concluí, próxima →</button></div></div>
+</section>
+<section class="step" data-id="11">
+  <div class="head"><div class="num"><span>11</span></div><div class="ht"><small>Prática 7 · Memória</small><h2>O agente que aprende</h2></div><div class="time">15 min</div><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></div>
   <div class="donebar">✓ Etapa concluída</div>
   <div class="body"><ol><li>Faça uma pergunta sobre o seu trabalho e corrija a resposta: "não, o certo é...".</li><li>Peça: "salve essa correção na memória" e veja a nota no Obsidian.</li><li>Abra uma conversa nova e faça a mesma pergunta.</li></ol><div class="prompt"><div class="pt"><span>Prompt de consolidação · app do Claude</span><button class="copy">Copiar</button></div><pre>Revise as conversas de hoje, atualize memory/MEMORY.md e registre o dia em memory/episodic, com [[wikilinks]] para as notas citadas.</pre></div><div class="actions"><button class="btn primary" data-done>Concluí, próxima →</button></div></div>
 </section>
-<section class="step" data-id="11">
-  <div class="head"><div class="num"><span>11</span></div><div class="ht"><small>Prática 7 · Banco</small><h2>Tabelas do agente no Supabase</h2></div><div class="time">15 min</div><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></div>
+<section class="step" data-id="12">
+  <div class="head"><div class="num"><span>12</span></div><div class="ht"><small>Prática 8 · Banco</small><h2>Tabelas do agente no Supabase</h2></div><div class="time">15 min</div><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></div>
   <div class="donebar">✓ Etapa concluída</div>
   <div class="body"><p>Use o mesmo projeto Supabase do painel: nada de conta nova.</p><div class="prompt"><div class="pt"><span>Prompt do banco · app do Claude</span><button class="copy">Copiar</button></div><pre>Crie no Supabase a tabela agent_tasks (o que foi pedido, o que você fez, status e data), sem mexer nas tabelas do painel. Depois liste as tabelas do painel e diga quais você vai consultar para cobrança e exames.</pre></div><div class="actions"><button class="btn primary" data-done>Concluí, próxima →</button></div></div>
 </section>
-<section class="step" data-id="12">
-  <div class="head"><div class="num"><span>12</span></div><div class="ht"><small>Prática 8 · Cofre</small><h2>Cofre de credenciais</h2></div><div class="time">15 min</div><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></div>
-  <div class="donebar">✓ Etapa concluída</div>
-  <div class="body"><ol><li>No painel, aba Documentação da API, revele e copie a sua chave.</li><li>No Supabase, abra Vault e guarde a chave com o nome <b>api_painel</b>.</li><li>Cole o prompt abaixo.</li><li>Confira: credentials não mostra a chave, só o secret_id.</li></ol><div class="prompt"><div class="pt"><span>Prompt do cofre · app do Claude</span><button class="copy">Copiar</button></div><pre>Crie a tabela credentials com nome, sistema e secret_id, e registre a api_painel apontando para o secret_id do Vault. Acrescente em agent/instructions.md: chave nunca vai para chat, arquivo ou memória; leia do Vault só na hora do uso.</pre></div><div class="actions"><button class="btn primary" data-done>Concluí, próxima →</button></div></div>
-</section>
 <section class="step" data-id="13">
-  <div class="head"><div class="num"><span>13</span></div><div class="ht"><small>Prática 9 · API</small><h2>O agente usa a API do painel</h2></div><div class="time">20 min</div><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></div>
+  <div class="head"><div class="num"><span>13</span></div><div class="ht"><small>Prática 9 · Cofre</small><h2>Cofre de credenciais</h2></div><div class="time">15 min</div><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></div>
+  <div class="donebar">✓ Etapa concluída</div>
+  <div class="body"><ol><li>No painel, aba Documentação da API, revele e copie a sua chave.</li><li>No Supabase, abra Vault e guarde a chave com o nome <b>api_painel</b>.</li><li>Cole o prompt abaixo.</li><li>Confira: credentials não mostra a chave, só o secret_id.</li></ol><div class="prompt"><div class="pt"><span>Prompt do cofre · app do Claude</span><button class="copy">Copiar</button></div><pre>Crie a tabela credentials com nome, sistema e secret_id, e registre a api_painel apontando para o secret_id do Vault. Acrescente em agent/instructions.md: chave nunca vai para chat, arquivo ou memória; leia do Vault só na hora do uso. Por fim, guarde também no Vault a chave do modelo do Assistente, faça o agente/servidor ler as duas chaves de lá e apague os valores do agente/servidor/.env.</pre></div><div class="actions"><button class="btn primary" data-done>Concluí, próxima →</button></div></div>
+</section>
+<section class="step" data-id="14">
+  <div class="head"><div class="num"><span>14</span></div><div class="ht"><small>Prática 10 · API</small><h2>O agente usa a API do painel</h2></div><div class="time">20 min</div><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></div>
   <div class="donebar">✓ Etapa concluída</div>
   <div class="body"><ol><li>Cole o prompt abaixo trocando [URL base] pela URL da aba Documentação da API.</li><li>No painel, tela Inadimplência, confira o contato que o agente registrou.</li></ol><div class="prompt"><div class="pt"><span>Prompt da integração · app do Claude</span><button class="copy">Copiar</button></div><pre>Leia a Documentação da API do painel em [URL base] e diga quais endpoints servem para cobrança. Chame GET /inadimplentes com a chave api_painel do Vault, sem mostrar a chave. Registre um contato de cobrança fictício (POST /contatos-cobranca) e a ação em agent_tasks. Por fim, documente essa integração em knowledge/ e salve o aprendizado em memory/procedural.</pre></div><div class="actions"><button class="btn primary" data-done>Concluí, próxima →</button></div></div>
 </section>
-<section class="step" data-id="14">
-  <div class="head"><div class="num"><span>14</span></div><div class="ht"><small>Prática 10 · Skill</small><h2>Skill com Python e relatório</h2></div><div class="time">20 min</div><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></div>
+<section class="step" data-id="15">
+  <div class="head"><div class="num"><span>15</span></div><div class="ht"><small>Prática 11 · Skill</small><h2>Skill com Python e relatório</h2></div><div class="time">20 min</div><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></div>
   <div class="donebar">✓ Etapa concluída</div>
   <div class="body"><ol><li>Cole o prompt abaixo.</li><li>Abra a planilha e confira os números com o painel.</li><li>Numa conversa nova, peça só: "roda a skill relatorio-semanal".</li><li>Compare as duas execuções em agent_tasks.</li></ol><div class="prompt"><div class="pt"><span>Prompt da skill · app do Claude</span><button class="copy">Copiar</button></div><pre>Crie a skill relatorio-semanal em memory/procedural. Passos: 1) ler agent_tasks e as tabelas do painel no Supabase; 2) buscar os inadimplentes na API do painel usando a chave api_painel do Vault; 3) cruzar tudo com Python; 4) gerar uma planilha .xlsx e um resumo de 5 linhas; 5) registrar a execução em agent_tasks. Depois rode a skill agora.</pre></div><div class="actions"><button class="btn primary" data-done>Concluí, finalizar ✓</button></div></div>
 </section>
@@ -238,7 +292,7 @@ No fim, liste cada nota e os links que ela tem.</pre></div><div class="actions">
 <div class="toast" id="toast">Prompt copiado ✓</div>
 <script>
 (function(){
-  var KEY='ipasgo-agente-m1-v1';
+  var KEY=[redacted];
   var steps=[].slice.call(document.querySelectorAll('.step'));
   var state={};try{state=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
   function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
