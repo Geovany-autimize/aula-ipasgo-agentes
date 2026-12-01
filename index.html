@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Criação de agentes de IA · Roteiro do Módulo 1 · Geovany Correia</title>
+<meta name="description" content="Roteiro interativo do IPASGO Avançado: prompts prontos para copiar, na ordem da aula.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#070f2b;--navy2:#0d1a45;--blue:#2f6bff;--blue2:#5b8cff;--cyan:#38c6ff;--ink:#0f172a;--muted:#5b6478;--line:#e3e8f2;--bg:#f4f7fc;--card:#fff;--ok:#16a34a;--okbg:#ecfdf3}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+.hero{background:radial-gradient(1200px 500px at 85% -10%,rgba(56,198,255,.35),transparent 60%),radial-gradient(900px 500px at 0% 120%,rgba(47,107,255,.35),transparent 60%),linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;padding:34px 20px 90px}
+.wrap{max-width:860px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:34px}
+.mono{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px;letter-spacing:.02em}
+.mono b{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--blue),var(--cyan));font-size:14px}
+.pill{font-size:12px;font-weight:600;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18)}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--cyan);margin:0 0 12px}
+h1{font-size:clamp(38px,7vw,64px);line-height:1;letter-spacing:-.04em;margin:0 0 14px;font-weight:800}
+h1 em{font-family:'Instrument Serif',serif;font-weight:400;font-style:italic;letter-spacing:-.01em;color:#cfe0ff}
+.lead{font-size:18px;line-height:1.5;color:#c9d3ea;max-width:620px;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.meta span{font-size:13px;color:#dfe7fb;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);padding:8px 12px;border-radius:12px}
+.progress{max-width:860px;margin:-58px auto 0;padding:0 20px;position:sticky;top:10px;z-index:5}
+.pbox{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 18px;box-shadow:0 18px 40px rgba(7,15,43,.12);display:flex;align-items:center;gap:16px}
+.pbar{flex:1;height:10px;border-radius:99px;background:#e9eef8;overflow:hidden}
+.pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan));border-radius:99px;transition:width .45s ease}
+.ptxt{font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap}
+.reset{font:inherit;font-size:12px;color:var(--muted);background:none;border:1px solid var(--line);border-radius:10px;padding:7px 10px;cursor:pointer}
+main{max-width:860px;margin:22px auto 40px;padding:0 20px}
+.step{scroll-margin-top:96px;background:var(--card);border:1px solid var(--line);border-radius:20px;margin-bottom:14px;overflow:hidden;transition:border-color .25s,box-shadow .25s}
+.step.open{border-color:#c9d8ff;box-shadow:0 14px 34px rgba(47,107,255,.10)}
+.step.done{background:#fbfdfc}
+.head{display:flex;align-items:center;gap:14px;padding:18px 20px;cursor:pointer;user-select:none}
+.num{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:15px;background:#eef3ff;color:var(--blue);transition:.25s}
+.step.done .num{background:var(--ok);color:#fff}
+.step.done .num span{display:none}
+.step.done .num:after{content:"✓";font-size:18px}
+.ht{flex:1;min-width:0}
+.ht small{display:block;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:3px}
+.step.done .ht small{color:var(--ok)}
+.ht h2{margin:0;font-size:18px;letter-spacing:-.02em;line-height:1.25}
+.time{flex:none;font-size:12px;color:var(--muted);font-weight:600}
+.chev{flex:none;width:22px;height:22px;transition:transform .25s;color:#9aa6bd}
+.step.open .chev{transform:rotate(180deg)}
+.body{display:none;padding:0 20px 22px 74px}
+.step.open .body{display:block}
+.body p,.body li{color:#3c4659;font-size:15.5px;line-height:1.6}
+.body ul,.body ol{padding-left:20px;margin:8px 0 14px}
+.tip{background:#f3f7ff;border:1px solid #dbe6ff;border-radius:14px;padding:12px 14px;font-size:14.5px;color:#2a3a63;margin:12px 0}
+.warn{background:#fff8eb;border-color:#fbe3b4;color:#6b4a10;line-height:1.6;padding:14px 16px}
+.prompt{margin:14px 0 6px;border-radius:16px;background:#0b1433;color:#e7edff;overflow:hidden;border:1px solid #1c2b5e}
+.pt{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px 10px 16px;background:#101c45;border-bottom:1px solid #1c2b5e}
+.pt span{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8fb0ff}
+.copy{font:inherit;font-size:13px;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--blue),#2453d6);border:0;border-radius:10px;padding:9px 14px;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.copy.ok{background:var(--ok)}
+pre{margin:0;padding:16px;white-space:pre-wrap;word-wrap:break-word;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px;line-height:1.6;max-height:360px;overflow:auto}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn{font:inherit;font-size:14px;font-weight:700;border-radius:12px;padding:11px 16px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.link{color:var(--blue);border-color:#cfdcff;background:#f6f9ff}
+.donebar{display:none;align-items:center;gap:8px;color:var(--ok);font-weight:700;font-size:14px;padding:0 20px 16px 74px;margin-top:-6px}
+.step.done:not(.open) .donebar{display:flex}
+.final{background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;border-radius:22px;padding:28px;margin-top:22px;text-align:center}
+.final h3{margin:0 0 8px;font-size:24px;letter-spacing:-.02em}
+.final p{margin:0;color:#c9d3ea}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 20px 40px;line-height:1.7}
+footer a{color:var(--blue);text-decoration:none;font-weight:600}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:12px 16px;border-radius:12px;font-size:14px;font-weight:600;opacity:0;transition:.25s;z-index:20;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(max-width:640px){.body,.donebar{padding-left:20px}.time{display:none}.head{padding:16px}.top{margin-bottom:26px}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <div class="top"><div class="mono"><b>GC</b>Geovany Correia</div><span class="pill">IPASGO Avançado · 3ADS EDU</span></div>
+  <p class="kicker">Roteiro interativo · Módulo 1</p>
+  <h1>Criação de agentes <em>de IA</em></h1>
+  <p class="lead">Primeiro a teoria com o Atlas de verdade. Depois, mão na massa: você cria o painel que o agente vai operar e constrói o agente em cima dele. Copie cada prompt na ordem; o progresso fica salvo neste aparelho.</p>
+  <div class="meta"><span>01.12.2026</span><span>14 etapas</span><span>App do Claude · Supabase · Obsidian</span></div>
+</div></header>
+<div class="progress"><div class="pbox">
+  <div class="ptxt" id="ptxt">0 de 14 etapas</div><div class="pbar"><i id="pfill"></i></div>
+  <button class="reset" id="reset" title="Recomeçar do zero">Recomeçar</button>
+</div></div>
+<main id="steps">
+<section class="step" data-id="1">
+  <div class="head"><div class="num"><span>01</span></div><div class="ht"><small>Teoria · demonstração</small><h2>Chat x agente e os quatro termos</h2></div><div class="time">25 min</div><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></div>
+  <div class="donebar">✓ Etapa concluída</div>
+  <div class="body"><p>O modelo é o mesmo; a diferença está na estrutura em volta dele. <b>LLM</b> prevê texto, <b>assistente</b> conversa, <b>workflow</b> segue um caminho de decisão já escrito e <b>agente</b> decide o próprio caminho enquanto age.</p><div class="tip">Agente de verdade tem memória própria, cofre, banco, rotinas sozinhas, canal externo e registro de tudo.</div><div class="actions"><button class="btn primary" data-done>Entendi, próxima →</button></div></div>
+</section>
+<section class="step" data-id="2">
+  <div class="head"><div class="num"><span>02</span></div><div class="ht"><small>Demonstração ao vivo</small><h2>O Atlas rodando uma mensagem</h2></div><div class="time">15 min</div><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></div>
+  <div class="donebar">✓ Etapa concluída</div>
+  <div class="body"><p>Pedido real no WhatsApp: "Atlas, me lembra amanhã às 9h de revisar a proposta e já me manda o resumo das cobranças em aberto." Por baixo: a mensagem gravada no banco, as ferramentas chamadas, o registro da tarefa e a memória atualizada.</p><div class="actions"><button class="btn primary" data-done>Vi a demo, próxima →</button></div></div>
+</section>
+<section class="step" data-id="3">
+  <div class="head"><div class="num"><span>03</span></div><div class="ht"><small>Teoria</small><h2>Anatomia do Atlas e infraestrutura Supabase</h2></div><div class="time">20 min</div><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></div>
+  <div class="donebar">✓ Etapa concluída</div>
+  <div class="body"><p>Peças: <b>front</b> (painel), <b>Supabase</b>, <b>runtime na VPS</b>, <b>vault de memória</b> e <b>ferramentas</b> com nível de risco.</p><ul><li><b>Banco Postgres:</b> mensagens, tarefas, rotinas e credenciais em tabelas.</li><li><b>Edge Function:</b> recebe o webhook do WhatsApp e envia as respostas.</li><li><b>Vault:</b> guarda as chaves cifradas.</li><li><b>pg_cron:</b> roda tarefas da plataforma, não as rotinas do agente.</li></ul><div class="actions"><button class="btn primary" data-done>Próxima →</button></div></div>
+</section>
+<section class="step" data-id="4">
+  <div class="head"><div class="num"><span>04</span></div><div class="ht"><small>Teoria</small><h2>O caminho de uma mensagem</h2></div><div class="time">10 min</div><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></div>
+  <div class="donebar">✓ Etapa concluída</div>
+  <div class="body"><ol><li>WhatsApp pela Evolution dispara o webhook.</li><li>A Edge Function do Supabase grava a mensagem nas tabelas.</li><li>O runtime na VPS escuta em tempo real, sem abrir porta nova.</li><li>O modelo decide e chama ferramentas em paralelo, respeitando o nível de risco.</li><li>Tudo vira registro em agent_tasks.</li><li>A resposta sai por Edge Function.</li></ol><div class="actions"><button class="btn primary" data-done>Próxima: mão na massa →</button></div></div>
+</section>
+<section class="step" data-id="5">
+  <div class="head"><div class="num"><span>05</span></div><div class="ht"><small>Prática 1 · Plataforma</small><h2>Crie o painel do plano de saúde</h2></div><div class="time">45 min</div><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></div>
+  <div class="donebar">✓ Etapa concluída</div>
+  <div class="body"><ol><li>Em supabase.com, crie a conta e um projeto (região São Paulo, guarde a senha do banco).</li><li>Em Documentos, crie a pasta <b>meu-agente</b>. No app do Claude, crie um projeto apontando para ela.</li><li>Em Conectores, ligue o Supabase e autorize o seu projeto.</li><li>Cole o prompt abaixo e acompanhe os commits por etapa.</li><li>Abra o endereço local e entre com demo@painel.com / Painel@2026.</li><li>Na aba <b>Documentação da API</b>, revele e copie a sua chave: ela vai para o cofre do agente.</li></ol><div class="tip warn"><b>Segurança:</b> só ferramentas institucionais (Claude e Gemini), dados 100% fictícios, repositório sempre privado e chave nunca no GitHub. O mesmo Supabase serve ao painel e ao agente, inclusive o Vault.</div><div class="prompt"><div class="pt"><span>Prompt da plataforma · app do Claude</span><button class="copy">Copiar</button></div><pre>Você vai criar, na subpasta painel/ desta pasta, um painel web SIMULADO de gestão de plano de saúde para uma aula. Dados 100% fictícios. Interface em português do Brasil, sem travessão.
+
+1. CONEXÃO PRIMEIRO
+• Use o conector do Supabase e o projeto [nome do seu projeto]. Ele é o banco do painel e do projeto inteiro: login, API, tabelas do agente e o Vault com as chaves cifradas.
+• Antes de criar algo, liste as tabelas existentes e me confirme o projeto.
+
+2. STACK
+• React + Vite + Tailwind, visual limpo em azul e branco.
+• Supabase para banco, login e API. Crie .env com VITE_SUPABASE_URL e VITE_SUPABASE_ANON_KEY e um .env.example sem valores. A service role nunca vai para o front.
+
+3. BANCO (por migrations)
+• Tabelas: planos, beneficiarios, mensalidades, exames, contatos_cobranca, acoes_agente e api_keys.
+• api_keys: user_id, nome, chave, criada_em e revogada. RLS: cada usuário só enxerga a própria chave.
+• View v_inadimplentes: mensalidade vencida e não paga, com dias de atraso e valor devido.
+• RLS ligado em todas as tabelas, com acesso para usuário autenticado.
+• Seed: 3 planos, 40 beneficiários, 12 meses de mensalidades (cerca de 20% inadimplentes) e 60 exames.
+• Usuário demo: demo@painel.com / Painel@2026.
+
+4. API DO SISTEMA
+• Edge Function &quot;api&quot; com: GET /beneficiarios, GET /beneficiarios/{id}, GET /inadimplentes, GET /exames, POST /contatos-cobranca e POST /acoes-agente.
+• Toda chamada exige o header x-api-key. A função confere a chave em api_keys (revogada ou inexistente = 401) e só então lê o banco.
+• Explique em uma frase a escolha: o agente não faz login como pessoa, então usa uma chave própria, revogável, e a service role nunca sai do Supabase.
+
+5. TELAS
+• Login, Dashboard (ativos, receita do mês, % de inadimplência, exames do mês), Beneficiários (busca e detalhe), Inadimplência (lista da v_inadimplentes com botão &quot;Registrar contato de cobrança&quot;), Exames (filtro por status) e Assistente (vazia, &quot;Em breve&quot;).
+• Aba &quot;Documentação da API&quot;, dentro do painel: URL base; cada endpoint em um cartão com método, parâmetros, exemplo de requisição (curl) e de resposta JSON.
+• No topo dessa aba, a chave de API da conta logada, gerada no primeiro acesso: aparece mascarada, com botões Revelar, Copiar e Gerar nova (revoga a anterior), e o aviso &quot;salve no Vault do Supabase como api_painel; o agente lê de lá&quot;.
+
+6. ENTREGA
+• Um commit por etapa: conexão, banco, seed, API, telas e documentação.
+• Rode o projeto e me passe o endereço local.
+• Checklist final: login com o demo, dashboard com números, inadimplentes listados, contato registrado, chave copiada na aba Documentação e GET /inadimplentes respondendo com ela.</pre></div></div>
+</section>
+<section class="step" data-id="6">
+  <div class="head"><div class="num"><span>06</span></div><div class="ht"><small>Fundação do agente</small><h2>As cinco pastas do agente</h2></div><div class="time">10 min</div><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></div>
+  <div class="donebar">✓ Etapa concluída</div>
+  <div class="body"><ul><li><b>agent:</b> identidade e regras do agente. Preenchida agora, na etapa de Identidade.</li><li><b>user:</b> quem é o usuário, empresa, rotina e preferências. Preenchida agora, na Identidade.</li><li><b>memory:</b> memória e segundo cérebro, aberta no Obsidian. Vazia por enquanto, enche com o uso.</li><li><b>knowledge:</b> base de conhecimento, documentos e integrações. Vazia por enquanto.</li><li><b>sessions:</b> histórico das conversas. Vazia por enquanto.</li></ul><div class="tip">Nesta etapa só criamos as pastas. Se o Claude oferecer preencher agent ou user, responda: "agora não, só a estrutura".</div><div class="prompt"><div class="pt"><span>Prompt de fundação · app do Claude</span><button class="copy">Copiar</button></div><pre>Você é o meu agente de IA e esta pasta é a sua casa. Agora crie SÓ a estrutura, sem preencher nada.
+
+Crie as pastas, cada uma com um README.md curto explicando a função dela:
+agent/      quem você é: identidade, tom de voz e regras de trabalho
+user/       quem eu sou: meu perfil, empresa e rotina
+memory/     o que você lembra: o segundo cérebro (vamos abrir no Obsidian)
+knowledge/  material de estudo: documentos, manuais e integrações
+sessions/   o resumo de cada conversa
+
+Regras desta etapa:
+• Não crie identity.md, profile.md nem qualquer outro arquivo de conteúdo.
+• Não invente dados sobre mim nem sobre você. agent/ e user/ serão preenchidas na próxima etapa, comigo, por entrevista.
+• memory/, knowledge/ e sessions/ ficam vazias por enquanto; elas se enchem com o uso.
+No fim, mostre a árvore de pastas e pare.</pre></div></div>
+</section>
+<section class="step" data-id="7">
+  <div class="head"><div class="num"><span>07</span></div><div class="ht"><small>Prática 3 · Identidade</small><h2>Identidade por entrevista</h2></div><div class="time">20 min</div><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></div>
+  <div class="donebar">✓ Etapa concluída</div>
+  <div class="body"><ol><li>Cole o prompt abaixo no projeto.</li><li>Responda o bloco 1 (sobre você) e depois o bloco 2 (sobre o agente).</li><li>Confira user/profile.md, agent/identity.md e agent/instructions.md e peça os ajustes.</li><li>Abra uma conversa nova e pergunte: "quem é você e para quem trabalha?".</li></ol><div class="prompt"><div class="pt"><span>Prompt de identidade · app do Claude</span><button class="copy">Copiar</button></div><pre>Agora vamos preencher agent/ e user/. Me entreviste antes de escrever qualquer coisa.
+
+Faça as perguntas em 2 blocos curtos e espere eu responder cada bloco:
+Bloco 1 (sobre mim): meu nome e cargo; empresa e setor; as 3 tarefas que mais se repetem na minha semana; os sistemas que eu uso; como prefiro receber respostas (curto, detalhado, em tópicos).
+Bloco 2 (sobre você): que nome você vai ter; qual o seu papel para mim; tom de voz; o que pode fazer sozinho; o que sempre precisa da minha confirmação.
+
+Com as respostas, crie:
+• user/profile.md: meu perfil
+• agent/identity.md: seu nome, papel e tom de voz
+• agent/instructions.md: regras de trabalho, o que pode e o que precisa de confirmação
+Mostre os três arquivos, pergunte se quero ajustar algo e, a partir de agora, leia esses arquivos no começo de toda conversa.</pre></div></div>
+</section>
+<section class="step" data-id="8">
+  <div class="head"><div class="num"><span>08</span></div><div class="ht"><small>Prática 4 · Obsidian</small><h2>Segundo cérebro no Obsidian</h2></div><div class="time">20 min</div><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></div>
+  <div class="donebar">✓ Etapa concluída</div>
+  <div class="body"><ol><li>Cole o prompt abaixo no Claude e confira a árvore de memory/.</li><li>Instale o Obsidian (obsidian.md) e abra o app.</li><li>Clique em <b>Abrir pasta como cofre</b> e escolha a pasta raiz <b>Documentos/meu-agente</b>, não só memory.</li><li>Na barra lateral, abra memory/hubs/indice e clique nos links para os README.</li><li>Corrija no Obsidian um texto qualquer: o agente passa a ler a versão corrigida.</li></ol><div class="tip">Por que a pasta raiz: assim você navega por agent, user, memory, knowledge e sessions e liga tudo com [[wikilinks]] num grafo só.</div><div class="prompt"><div class="pt"><span>Prompt do segundo cérebro · app do Claude</span><button class="copy">Copiar</button></div><pre>Monte o segundo cérebro dentro de memory/, na estrutura mínima de memória do Atlas. Não preencha agent/ nem user/ e não invente dados sobre mim.
+
+Crie:
+memory/MEMORY.md     resumo destilado do que mais importa, lido em toda conversa
+memory/entities/     uma nota por pessoa, cliente, sistema ou produto
+memory/semantic/     fatos e regras que valem sempre
+memory/procedural/   como fazer: passo a passo e skills
+memory/episodic/     o diário: uma nota por dia
+memory/hubs/         notas índice de um assunto (ex.: financeiro)
+
+Em cada pasta, um README.md curto: o que guarda, quando uma nota entra ali e como você usa a pasta ao responder.
+Crie memory/hubs/indice.md, a nota índice, ligando os README e o MEMORY.md com [[wikilinks]].
+No MEMORY.md, títulos vazios (Sobre o dono, Sobre o negócio, Preferências, Em andamento) e um link para [[indice]].
+Regra para sempre: nomes em minúsculas com hífen e toda nota cita as outras com [[nome-da-nota]].
+No fim, mostre a árvore.</pre></div></div>
+</section>
+<section class="step" data-id="9">
+  <div class="head"><div class="num"><span>09</span></div><div class="ht"><small>Prática 5 · Grafo</small><h2>Notas ligadas com wikilinks</h2></div><div class="time">15 min</div><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></div>
+  <div class="donebar">✓ Etapa concluída</div>
+  <div class="body"><ol><li>Cole o prompt abaixo.</li><li>No Obsidian, abra uma nota e clique num [[link]].</li><li>Abra a visão de grafo (Ctrl/Cmd + G).</li><li>Confira tudo ligado ao hub meu-trabalho.</li></ol><div class="prompt"><div class="pt"><span>Prompt dos wikilinks · app do Claude</span><button class="copy">Copiar</button></div><pre>Crie 5 notas curtas sobre o meu trabalho, usando o que está em user/profile.md: 1 cliente e 1 pessoa em memory/entities, 1 processo em memory/procedural, 1 regra em memory/semantic e o registro de hoje em memory/episodic.
+Ligue as notas com [[wikilinks]] sempre que uma citar a outra, e crie memory/hubs/meu-trabalho.md apontando para todas.
+No fim, liste cada nota e os links que ela tem.</pre></div></div>
+</section>
+<section class="step" data-id="10">
+  <div class="head"><div class="num"><span>10</span></div><div class="ht"><small>Prática 6 · Memória</small><h2>O agente que aprende</h2></div><div class="time">15 min</div><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></div>
+  <div class="donebar">✓ Etapa concluída</div>
+  <div class="body"><ol><li>Faça uma pergunta sobre o seu trabalho e corrija a resposta: "não, o certo é...".</li><li>Peça: "salve essa correção na memória" e veja a nota no Obsidian.</li><li>Abra uma conversa nova e faça a mesma pergunta.</li></ol><div class="prompt"><div class="pt"><span>Prompt de consolidação · app do Claude</span><button class="copy">Copiar</button></div><pre>Revise as conversas de hoje, atualize memory/MEMORY.md e registre o dia em memory/episodic, com [[wikilinks]] para as notas citadas.</pre></div></div>
+</section>
+<section class="step" data-id="11">
+  <div class="head"><div class="num"><span>11</span></div><div class="ht"><small>Prática 7 · Banco</small><h2>Tabelas do agente no Supabase</h2></div><div class="time">15 min</div><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></div>
+  <div class="donebar">✓ Etapa concluída</div>
+  <div class="body"><p>Use o mesmo projeto Supabase do painel: nada de conta nova.</p><div class="prompt"><div class="pt"><span>Prompt do banco · app do Claude</span><button class="copy">Copiar</button></div><pre>Crie no Supabase a tabela agent_tasks (o que foi pedido, o que você fez, status e data), sem mexer nas tabelas do painel. Depois liste as tabelas do painel e diga quais você vai consultar para cobrança e exames.</pre></div></div>
+</section>
+<section class="step" data-id="12">
+  <div class="head"><div class="num"><span>12</span></div><div class="ht"><small>Prática 8 · Cofre</small><h2>Cofre de credenciais</h2></div><div class="time">15 min</div><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></div>
+  <div class="donebar">✓ Etapa concluída</div>
+  <div class="body"><ol><li>No painel, aba Documentação da API, revele e copie a sua chave.</li><li>No Supabase, abra Vault e guarde a chave com o nome <b>api_painel</b>.</li><li>Cole o prompt abaixo.</li><li>Confira: credentials não mostra a chave, só o secret_id.</li></ol><div class="prompt"><div class="pt"><span>Prompt do cofre · app do Claude</span><button class="copy">Copiar</button></div><pre>Crie a tabela credentials com nome, sistema e secret_id, e registre a api_painel apontando para o secret_id do Vault. Acrescente em agent/instructions.md: chave nunca vai para chat, arquivo ou memória; leia do Vault só na hora do uso.</pre></div></div>
+</section>
+<section class="step" data-id="13">
+  <div class="head"><div class="num"><span>13</span></div><div class="ht"><small>Prática 9 · API</small><h2>O agente usa a API do painel</h2></div><div class="time">20 min</div><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></div>
+  <div class="donebar">✓ Etapa concluída</div>
+  <div class="body"><ol><li>Cole o prompt abaixo trocando [URL base] pela URL da aba Documentação da API.</li><li>No painel, tela Inadimplência, confira o contato que o agente registrou.</li></ol><div class="prompt"><div class="pt"><span>Prompt da integração · app do Claude</span><button class="copy">Copiar</button></div><pre>Leia a Documentação da API do painel em [URL base] e diga quais endpoints servem para cobrança. Chame GET /inadimplentes com a chave api_painel do Vault, sem mostrar a chave. Registre um contato de cobrança fictício (POST /contatos-cobranca) e a ação em agent_tasks. Por fim, documente essa integração em knowledge/ e salve o aprendizado em memory/procedural.</pre></div></div>
+</section>
+<section class="step" data-id="14">
+  <div class="head"><div class="num"><span>14</span></div><div class="ht"><small>Prática 10 · Skill</small><h2>Skill com Python e relatório</h2></div><div class="time">20 min</div><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></div>
+  <div class="donebar">✓ Etapa concluída</div>
+  <div class="body"><ol><li>Cole o prompt abaixo.</li><li>Abra a planilha e confira os números com o painel.</li><li>Numa conversa nova, peça só: "roda a skill relatorio-semanal".</li><li>Compare as duas execuções em agent_tasks.</li></ol><div class="prompt"><div class="pt"><span>Prompt da skill · app do Claude</span><button class="copy">Copiar</button></div><pre>Crie a skill relatorio-semanal em memory/procedural. Passos: 1) ler agent_tasks e as tabelas do painel no Supabase; 2) buscar os inadimplentes na API do painel usando a chave api_painel do Vault; 3) cruzar tudo com Python; 4) gerar uma planilha .xlsx e um resumo de 5 linhas; 5) registrar a execução em agent_tasks. Depois rode a skill agora.</pre></div></div>
+</section>
+<div class="final"><h3>Seu agente no ar, operando um sistema real.</h3><p>Na quinta, ele ganha rotina, servidor e WhatsApp e passa a trabalhar sozinho.</p></div>
+</main>
+<footer>Geovany Correia · Professor e fundador da Autimize<br><a href="https://instagram.com/eugeovanycorreia" target="_blank" rel="noopener">@eugeovanycorreia</a> · <a href="https://autimize.com.br" target="_blank" rel="noopener">autimize.com.br</a></footer>
+<div class="toast" id="toast">Prompt copiado ✓</div>
+<script>
+(function(){
+  var KEY='ipasgo-agente-m1-v1';
+  var steps=[].slice.call(document.querySelectorAll('.step'));
+  var state={};try{state=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+  function toast(t){var el=document.getElementById('toast');el.textContent=t;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove('show')},1600)}
+  function render(){
+    var n=0;steps.forEach(function(s){var d=!!state[s.dataset.id];s.classList.toggle('done',d);if(d)n++});
+    document.getElementById('ptxt').textContent=n+' de '+steps.length+' etapas';
+    document.getElementById('pfill').style.width=(n/steps.length*100)+'%';
+  }
+  function openOnly(s){steps.forEach(function(x){x.classList.toggle('open',x===s)})}
+  function complete(s){
+    state[s.dataset.id]=1;save();render();
+    setTimeout(function(){
+      s.classList.remove('open');
+      var next=steps.filter(function(x){return !state[x.dataset.id]})[0];
+      if(next){openOnly(next);setTimeout(function(){next.scrollIntoView({behavior:'smooth',block:'start'})},120)}
+    },650);
+  }
+  steps.forEach(function(s){
+    s.querySelector('.head').addEventListener('click',function(){s.classList.contains('open')?s.classList.remove('open'):openOnly(s)});
+    s.querySelectorAll('.copy').forEach(function(b){
+      b.addEventListener('click',function(ev){
+        ev.stopPropagation();
+        var txt=b.closest('.prompt').querySelector('pre').innerText;
+        function ok(){b.textContent='Copiado ✓';b.classList.add('ok');toast('Prompt copiado ✓ Cole na ferramenta');complete(s);setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},2500)}
+        if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(txt).then(ok,fallback)}else fallback();
+        function fallback(){var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(ta);ok()}
+      });
+    });
+    var d=s.querySelector('[data-done]');if(d)d.addEventListener('click',function(){complete(s)});
+  });
+  document.getElementById('reset').addEventListener('click',function(){state={};save();render();openOnly(steps[0]);window.scrollTo({top:0,behavior:'smooth'})});
+  render();
+  var first=steps.filter(function(x){return !state[x.dataset.id]})[0]||steps[0];openOnly(first);
+})();
+</script>
+</body>
+</html>
